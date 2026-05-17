@@ -1,14 +1,14 @@
 # hid-magicmouse-dkms
 
-Out-of-tree DKMS module for the Apple Magic Mouse 2 / Magic Trackpad 2 Linux
-kernel driver (`hid-magicmouse`), with a fix for the stale battery percentage
-reported on Bluetooth reconnect.
+Out-of-tree DKMS module for the Apple Magic Mouse 2 Linux kernel driver
+(`hid-magicmouse`), with a fix for the stale battery percentage reported on
+Bluetooth reconnect.
 
 ## The bug
 
-When an Apple Magic Mouse 2 (USB-C, product ID `0x0323`) or Magic Trackpad 2
-reconnects over Bluetooth, the OS immediately fires a **"Critical battery: 4%"**
-notification even though the device is fully charged.
+When an Apple Magic Mouse 2 (USB-C, product ID `0x0323`) reconnects over
+Bluetooth, the OS immediately fires a **"Critical battery: 4%"** notification
+even though the device is fully charged.
 
 **Root cause:** The Apple BT firmware caches the battery percentage from the
 previous session and returns it instantly when queried after reconnect. The
@@ -38,7 +38,6 @@ event path.
 | Device | BT vendor | BT product |
 |---|---|---|
 | Apple Magic Mouse 2 (USB-C) | `0x004C` | `0x0323` |
-| Apple Magic Trackpad 2 (USB-C) | `0x004C` | `0x0265` |
 
 ## Requirements
 
@@ -84,6 +83,10 @@ sudo dkms remove hid-magicmouse/1.0 --all
 sudo rm -rf /usr/src/hid-magicmouse-1.0
 sudo modprobe -r hid_magicmouse && sudo modprobe hid_magicmouse
 ```
+
+## Credits
+
+Patch developed with assistance from [Claude](https://claude.ai) (Anthropic).
 
 ## Upstream
 
